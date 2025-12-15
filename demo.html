@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="./CSS/style.css">
+    <link rel="stylesheet" href="./CSS/style2.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightslider/1.1.6/js/lightslider.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightslider/1.1.6/css/lightslider.min.css">
+    <link rel="stylesheet" href="./SLIDER CSS/slider.css">
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <title>Document</title>
+</head>
+
+<body>
+    <nav id="navbar">
+        <div class="searchbar">
+            <div class="serach-contents">
+                <div class="logo-name">
+                    <img src="./IMG/DMs Logo.png" alt="">
+                    <h1>D MEGA STORE</h1>
+                </div>
+                <div class="searchbar-i">
+                    <div class="search-icon">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="search-filter">
+                    </div>
+                </div>
+                <div class="admin-panel-icon">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Main product List start -->
+    <main>
+        <div class="product-list-page-banner">
+            <img src="./IMG/Green and Black Vivid Bold Blocks Electronics and Appliances Banner.png" alt="">
+        </div>
+        <div class="main-div">
+            <div class="nav-bar-for-products">
+                <ul>
+                    <li><a href="index.php">Home</a></li>
+                    <li>Products</li>
+                </ul>
+            </div>
+            <div class="product-list-all">
+                <div class="product-main-list">
+                    <div class="short-arrow-products">
+                        <h2>Filter</h2>
+                        <div class="sort-icons-products">
+                            <i onclick="sortProducts('priceLowHigh')" title="Price Low → High" class="bi bi-filter"></i>
+                            <i onclick="sortProducts('priceHighLow')" title="Price High → Low" class="bi bi-filter-circle"></i>
+                            <i onclick="sortProducts('az')" title="A-Z order" class="bi bi-sort-alpha-down"></i>
+                            <i onclick="sortProducts('za')" title="Z-A order" class="bi bi-sort-alpha-up"></i>
+                        </div>
+                    </div>
+                    <div class="product-list-main-head-block">
+                        <h1><span style="color: red;">D</span> MEGA <span style="color: red;">STORE</span> PRODUCTS</h1>
+                    </div>
+                    <div class="product-separate-list">
+                        <div class="filtered-content-products">
+                            <div class="filtered-content">
+                                <div class="filtered-arrow">
+                                    <div class="custom-select" id="category-select">
+                                        <div class="selected"> Choose Category </div>
+                                        <div class="options">
+                                            <div class="option" data-value="" style="color: red;"> Choose Category
+                                            </div>
+                                            <div class="option" data-value="electronics"><a href="products.php?product_type=electronics" style="text-decoration:none; color:inherit;">Electronics</a></div>
+                                            <div class="option" data-value="it">IT Products</div>
+                                            <div class="option" data-value="appliances">Home Appliances</div>
+                                            <div class="option" data-value="tvaudio">TV, Audio & Video, Smart Boards
+                                            </div>
+                                            <div class="option" data-value="furniture">Furniture</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="list-item-appear" class="list-item-appear"></div>
+
+                                <div class="filtered-arrow">
+                                    <div id="brand-select" class="brand-select">Barnd <i
+                                            class="bi bi-chevron-down"></i><i class="bi bi-chevron-up"
+                                            style="display: none;"></i></div>
+                                </div>
+                                <div id="list-items-brand" class="list-items-brand">
+                                    <div class="item">Singer</div>
+                                    <div class="item">Sony</div>
+                                    <div class="item">Dell</div>
+                                    <div class="item">HP</div>
+                                    <div class="item">Samsung</div>
+                                    <div class="item">Arpico</div>
+                                    <div class="item">Damro</div>
+                                    <div class="item">Sisil</div>
+                                    <div class="item">Richsonic</div>
+                                    <div class="item">LG</div>
+                                    <div class="item">Acer</div>
+                                </div>
+                            </div>
+
+                            <div class="main-head">
+                                <h1><span style="color: red;">D</span> MEGA <span style="color: red;">STORE</span>
+                                    PRODUCTS</h1>
+                            </div>
+
+                            <div class="main-product-list-all">
+                                <?php
+                                    $server_name = "localhost";
+                                    $user_name = "root";
+                                    $password = "";
+                                    $db_name = "d_mega_store";
+
+                                    $conn = new mysqli($server_name, $user_name, $password, $db_name);
+
+                                    $limit = 9;
+
+                                    $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
+                                    if($page<1){
+                                        $page = 0;
+                                    }
+
+                                    $offset = ($page - 1) * $limit;
+
+                                    $total_result = mysqli_query($conn, "SELECT COUNT(*) AS total FROM product_details");
+                                    $total_row = mysqli_fetch_assoc($total_result);
+                                    $total_products = $total_row['total'];
+
+                                    $total_pages = ceil($total_products/$limit);
+
+                                    $sql = "SELECT * FROM product_details LIMIT $limit OFFSET $offset";
+                                    $result = mysqli_query($conn, $sql);
+                                ?>
+                                <div class="product-list-divs">
+                                    <!-- Product Lists -->
+                                    <?php
+                                        if($result && mysqli_num_rows($result)>0){
+                                            while($row = mysqli_fetch_assoc($result)){
+                                                echo '<div class="data-asos" data-aos="zoom-in" data-aos-duration="1000">
+                                                        <div class="product-one-details">
+                                                            <div class="product-one-img">
+                                                                <a href="ProductDetails.php?id='.$row['id'].'" style="text-decoration:none; color:inherit;">
+                                                                    <img src="./PHP/upload/'.$row['product_img1'].'"
+                                                                        alt="">
+                                                                </a>
+                                                            </div>
+                                                            <div class="product-code">
+                                                                <a href="ProductDetails.php?id='.$row['id'].'" style="text-decoration:none; color:inherit;">
+                                                                    <p class="product-code-list">'.$row['product_code'].'</p>
+                                                                </a>
+                                                            </div>
+                                                            <div class="star-rate-div">
+                                                                <h4>&#9733;</h4>
+                                                                <h4>&#9733;</h4>
+                                                                <h4>&#9733;</h4>
+                                                                <h4>&#9733;</h4>
+                                                                <h4>&#9733;</h4>
+                                                            </div>
+                                                            <div class="product-name-main">
+                                                                <a href="ProductDetails.php?id='.$row['id'].'" style="text-decoration:none; color:inherit;">
+                                                                    <h3 class="product-name-lsit">'.$row['product_name'].'</h3>
+                                                                </a>
+                                                            </div>
+                                                            <div class="price-add-card">
+                                                                <div class="price-div-list">
+                                                                    <h3 class="product-price-list">Rs : <span>'.$row['selling_price'].'</span>.00</h3>
+                                                                </div>
+                                                                <div class="add-card-icon">
+                                                                    <i class="bi bi-cart-plus"></i></i>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>';
+                                            }
+                                        }
+                                    ?>
+                                </div>
+                                <div class="pagination" style="margin-top:20px; display: flex; justify-content: center; align-items: center;">
+                                    <?php if ($page > 1): ?>
+                                        <a href="?page=<?php echo $page - 1; ?>">&laquo; Prev</a>
+                                    <?php endif; ?>
+
+                                    <?php for ($i = 1; $i <= $total_pages; $i++): ?>
+                                        <a href="?page=<?php echo $i; ?>" 
+                                        style="<?php echo ($i == $page) ? 'font-weight:bold;color:red;' : ''; ?>">
+                                        <?php echo $i; ?>
+                                        </a>
+                                    <?php endfor; ?>
+
+                                    <?php if ($page < $total_pages): ?>
+                                        <a href="?page=<?php echo $page + 1; ?>">Next &raquo;</a>
+                                    <?php endif; ?>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Main product List End -->
+
+
+    <div class="new-arrivel">
+        <h1 class="new-arrival-heading">Products</h1>
+        <div class="new-arrivel-content">
+            <?php
+                include ('./PHP/db.php');
+
+                $conn = new mysqli($server_name, $user_name, $password, $db_name);
+
+                $limit = 8;
+
+                $sql = "SELECT * FROM product_details ORDER BY RAND() LIMIT $limit";
+                $result = mysqli_query($conn, $sql);
+            ?>
+            <ul id="product-list" class="cs-hidden">
+                <?php
+                    if($result && mysqli_num_rows($result)>0){
+                        while($row = mysqli_fetch_assoc($result)){
+                            echo '
+                                <li class="item-c" data-aos="fade-right" data-aos-duration="1000">
+                                    <a href="ProductDetails.php?id='.$row['id'].'" style="text-decoration:none; color:inherit;">
+                                        <div class="new-arrivals-deatils">
+                                            <div class="arrivals-img">
+                                                <img src="./PHP/upload/'.$row['product_img1'].'"
+                                                    alt="">
+                                            </div>
+                                            <div class="arrivale-product-name">
+                                                <h3>'.$row['product_name'].'</h3>
+                                            </div>
+                                            <div class="arrivales-price">
+                                                <h4>Rs: <span>'.$row['selling_price'].'</span>.00</h4>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </li>
+                            ';
+                        }
+                    }
+                ?>
+            </ul>
+        </div>
+    </div>
+
+    <script src="./JS/script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        aosInit();
+        productDetailspage();
+        scrollWindow();
+        lightsliderOption();
+        products_filter();
+        searchFilterWindow();
+        sortProducts(type);
+    </script>
+</body>
+
+</html>
+<a href="./upload/"></a>

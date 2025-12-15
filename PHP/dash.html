@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D Mega Store Footer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- Footer Styles --- */
+        footer {
+            margin-top: 20px;
+        }
+        .footer-div {
+            background-color: #ff0000;
+            padding: 15px 0 5px;
+        }
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .dmegastore-name {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .dmegastore-name img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+        .dmegastore-name h1 {
+            font-size: 1.4em;
+            color: white;
+            white-space: nowrap;
+        }
+        
+        /* Fixed Equal Column Layout */
+        .footer-items {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr); /* Equal columns */
+            gap: 20px; /* Increased gap for better spacing */
+            max-width: 1200px;
+            margin: 15px auto;
+            padding: 0 15px;
+        }
+        
+        .footer-details {
+            padding: 10px;
+            min-height: 200px; /* Ensure consistent height */
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .footer-details h2 {
+            color: white;
+            margin-bottom: 12px; /* Increased margin */
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+        
+        .footer-details ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            flex: 1; /* Allow lists to grow equally */
+        }
+        
+        .footer-details ul li {
+            margin-bottom: 6px; /* Slightly increased spacing */
+        }
+        
+        .footer-details ul li a {
+            text-decoration: none;
+            color: #f0f0f0;
+            font-size: 0.9em; /* Slightly larger text */
+            transition: color 0.3s ease;
+            white-space: nowrap;
+        }
+        
+        .footer-details ul li a:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+        
+        /* Social Links - Horizontal */
+        .social-links {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+        
+        .social-links li a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px; /* Slightly larger */
+            height: 32px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links li a:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+        
+        /* Subscribe Form */
+        .suscribe-footer-div {
+            flex-shrink: 0;
+        }
+        
+        .subscribe-form {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .subscribe-form input {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 20px;
+            width: 180px;
+            font-size: 0.9em;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .subscribe-form input:focus {
+            outline: 2px solid rgba(255, 255, 255, 0.5);
+        }
+        
+        .subscribe-form button {
+            border: none;
+            border-radius: 20px;
+            padding: 6px 15px;
+            font-size: 0.9em;
+            color: white;
+            background-color: #007bff;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        
+        .subscribe-form button:hover {
+            background-color: #0056b3;
+            transform: scale(1.05);
+        }
+        
+        /* Footer Bottom */
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            padding-top: 8px;
+        }
+        
+        .footer-p {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .footer-p p {
+            text-align: center;
+            color: white;
+            margin: 0;
+            font-size: 0.8em;
+        }
+
+        /* --- Compact Payment Logos Infinite Scroll --- */
+        .payment-logos-container {
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            overflow: hidden;
+            position: relative;
+            height: 50px; /* Fixed height */
+        }
+        
+        .payment-logos-container h3 {
+            color: white;
+            font-size: 0.9em;
+            margin-bottom: 8px;
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        .payment-scroller {
+            display: flex;
+            width: max-content;
+            animation: scrollPayment 25s linear infinite;
+            padding: 2px 0;
+        }
+        
+        .payment-slide {
+            flex: 0 0 auto;
+            width: 40px; /* Balanced size */
+            margin: 0 6px; /* Balanced margin */
+            display: flex;
+            align-items: center;
+        }
+        
+        .payment-slide img {
+            width: 100%;
+            height: 22px; /* Balanced height */
+            object-fit: contain;
+            display: block;
+            filter: brightness(0) invert(1);
+            opacity: 0.8;
+            transition: all 0.3s ease;
+        }
+        
+        .payment-slide img:hover {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+        
+        @keyframes scrollPayment {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Pause animation on hover */
+        .payment-logos-container:hover .payment-scroller {
+            animation-play-state: paused;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 1024px) {
+            .footer-items {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 25px;
+            }
+            
+            .footer-details {
+                min-height: 180px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .footer-top {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .subscribe-form {
+                justify-content: center;
+            }
+            
+            .subscribe-form input {
+                width: 200px;
+            }
+            
+            .payment-logos-container {
+                height: 45px;
+            }
+            
+            .payment-slide {
+                width: 35px;
+                margin: 0 5px;
+            }
+            
+            .payment-slide img {
+                height: 20px;
+            }
+        }
+
+        @media (max-width: 625px) {
+            .footer-items {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .footer-details {
+                text-align: center;
+                min-height: auto;
+            }
+            
+            .social-links {
+                justify-content: center;
+            }
+            
+            .subscribe-form {
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            .subscribe-form input {
+                width: 100%;
+            }
+            
+            .dmegastore-name h1 {
+                font-size: 1.2em;
+            }
+            
+            .payment-logos-container {
+                height: 42px;
+            }
+            
+            .payment-slide {
+                width: 32px;
+                margin: 0 4px;
+            }
+            
+            .payment-slide img {
+                height: 18px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .footer-div {
+                padding: 10px 0 5px;
+            }
+            
+            .footer-items {
+                gap: 15px;
+            }
+            
+            .footer-details h2 {
+                font-size: 1em;
+                margin-bottom: 8px;
+            }
+            
+            .footer-details ul li a {
+                font-size: 0.85em;
+            }
+            
+            .payment-logos-container {
+                height: 40px;
+            }
+            
+            .payment-slide {
+                width: 30px;
+                margin: 0 3px;
+            }
+            
+            .payment-slide img {
+                height: 16px;
+            }
+            
+            .payment-logos-container h3 {
+                font-size: 0.85em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <footer>
+        <div class="footer-div">
+            <div class="footer-main-content">
+                <div class="footer-top">
+                    <div class="dmegastore-name">
+                        <img src="./IMG/DMs Logo.png" alt="D Mega Store Logo">
+                        <h1><strong style="color:rgb(255, 255, 255);">D</strong> MEGA <strong
+                                style="color:rgb(255, 255, 255);">STORE</strong></h1>
+                    </div>
+
+                    <div class="suscribe-footer-div">
+                        <div class="suscribe-div">
+                            <form action="" class="subscribe-form">
+                                <input type="text" placeholder="Enter your email...">
+                                <button>Subscribe</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-items">
+                    <!-- Column 1 - D Mega Store -->
+                    <div class="footer-details">
+                        <h2>D Mega Store</h2>
+                        <ul>
+                            <li><a href="./aboutUs.html">About DMS</a></li>
+                            <li><a href="./aboutUs.html#career-section">Careers</a></li>
+                            <li><a href="./service.html">Services</a></li>
+                            <li><a href="./privacyPolicy.html">Privacy Policy</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 2 - Quick Links -->
+                    <div class="footer-details">
+                        <h2>Quick Links</h2>
+                        <ul>
+                            <li><a href="./contactUs.html">Contact us</a></li>
+                            <li><a href="./contactUs.html#feedback-content-div">Feed Back</a></li>
+                            <li><a href="mailto:info@dms.com">info@dms.com</a></li>
+                            <li><a href="tel:+94111454545">+94 111454545</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 3 - Support -->
+                    <div class="footer-details">
+                        <h2>Support</h2>
+                        <ul>
+                            <li><a href="./contactUs.html">Help Center</a></li>
+                            <li><a href="./privacyPolicy.html">Return Policy</a></li>
+                            <li><a href="./service.html">Warranty</a></li>
+                            <li><a href="./register.html">Register & Login</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 4 - Follow Us & Payment -->
+                    <div class="footer-details">
+                        <h2>Follow Us</h2>
+                        <ul class="social-links">
+                            <li><a href="#"><i class="fab fa-whatsapp"></i></a></li>
+                            <li><a href="#"><i class="fab fa-facebook"></i></a></li>
+                            <li><a href="#"><i class="fab fa-instagram"></i></a></li>
+                            <li><a href="#"><i class="fab fa-tiktok"></i></a></li>
+                            <li><a href="#"><i class="fab fa-youtube"></i></a></li>
+                        </ul>
+
+                        <!-- Compact Payment Logos Section -->
+                        <div class="payment-logos-container">
+                            <h3>We Accept</h3>
+                            <div class="payment-scroller">
+                                <div class="payment-slide">
+                                    <img src="https://tse1.mm.bing.net/th/id/OIP.d0HxG6RlOB9ZdDRaGjJlBQHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Visa">
+                                </div>
+                                <div class="payment-slide">
+                                    <img src="https://tse3.mm.bing.net/th/id/OIP.vKz3S_ngRSZV4x5fz6jFZQHaEL?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Mastercard">
+                                </div>
+                                <div class="payment-slide">
+                                    <img src="https://th.bing.com/th/id/R.9a9ad4a0d1f617e7aea65de30d6366db?rik=tk6wzXtjAKpapg&pid=ImgRaw&r=0" alt="American Express">
+                                </div>
+                                <div class="payment-slide">
+                                    <img src="https://tse1.mm.bing.net/th/id/OIP.deiRaapw8IaeixVfU8sVnQHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Discover">
+                                </div>
+                                <div class="payment-slide">
+                                    <img src="https://th.bing.com/th/id/R.0dde0a9aadcc5f622963313bda4774d2?rik=oytVP48%2bpwWg5Q&riu=http%3a%2f%2fs3.amazonaws.com%2fbizenglish%2fwp-content%2fuploads%2f2021%2f07%2f16094336%2fSampath-Bank-3.jpg&ehk=u87BQ3Bffa844zqKTRpK5GS9H0NnTEewO3UdhIksoQM%3d&risl=&pid=ImgRaw&r=0" alt="Sampath Bank">
+                                </div>
+                                <div class="payment-slide">
+                                    <img src="https://static.vecteezy.com/system/resources/previews/022/100/701/large_2x/paypal-logo-transparent-free-png.png" alt="PayPal">
+                                </div>
+                                <!-- Duplicate for seamless infinite scroll -->
+                                <div class="payment-slide">
+                                    <img src="https://tse1.mm.bing.net/th/id/OIP.d0HxG6RlOB9ZdDRaGjJlBQHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Visa">
+                                </div>
+                                <div class="payment-slide">
+                                    <img src="https://tse3.mm.bing.net/th/id/OIP.vKz3S_ngRSZV4x5fz6jFZQHaEL?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Mastercard">
+                                </div>
+                                <div class="payment-slide">
+                                    <img src="https://th.bing.com/th/id/R.9a9ad4a0d1f617e7aea65de30d6366db?rik=tk6wzXtjAKpapg&pid=ImgRaw&r=0" alt="American Express">
+                                </div>
+                                <div class="payment-slide">
+                                    <img src="https://tse1.mm.bing.net/th/id/OIP.deiRaapw8IaeixVfU8sVnQHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Discover">
+                                </div>
+                                <div class="payment-slide">
+                                    <img src="https://th.bing.com/th/id/R.0dde0a9aadcc5f622963313bda4774d2?rik=oytVP48%2bpwWg5Q&riu=http%3a%2f%2fs3.amazonaws.com%2fbizenglish%2fwp-content%2fuploads%2f2021%2f07%2f16094336%2fSampath-Bank-3.jpg&ehk=u87BQ3Bffa844zqKTRpK5GS9H0NnTEewO3UdhIksoQM%3d&risl=&pid=ImgRaw&r=0" alt="Sampath Bank">
+                                </div>
+                                <div class="payment-slide">
+                                    <img src="https://static.vecteezy.com/system/resources/previews/022/100/701/large_2x/paypal-logo-transparent-free-png.png" alt="PayPal">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-p">
+                    <div class="footer-c">
+                        <p>&copy; 2024 D Mega Store (Degitel Mega Store PVT LTD). All rights reserved.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

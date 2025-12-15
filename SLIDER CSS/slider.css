@@ -1,0 +1,50 @@
+.lSAction > .lSPrev, 
+.lSAction > .lSNext {
+    background-image: none !important; /* Remove default background */
+}
+.lSAction > .lSPrev, 
+.lSAction > .lSNext {
+    background-color: black !important; /* Black background */
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    z-index: 100;
+}
+
+/* Positioning */
+.lSAction > .lSPrev {
+    left: 10px;
+}
+.lSAction > .lSNext {
+    right: 10px;
+}
+
+/* Change arrow icons */
+.lSAction > .lSPrev::before, 
+.lSAction > .lSNext::before {
+    font-size: 24px;
+    color: white;
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+}
+
+.lSAction > .lSPrev::before {
+    content: '❮'; /* Left arrow */
+}
+
+.lSAction > .lSNext::before {
+    content: '❯'; /* Right arrow */
+}
+
+/* Hover Effect */
+.lSAction > .lSPrev:hover, 
+.lSAction > .lSNext:hover {
+    background-color: gray !important; /* Dark gray on hover */
+}
